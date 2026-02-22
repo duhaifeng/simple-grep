@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { h, ref } from 'vue'
 import {
   NButton, NUpload, NDataTable, NSpace, NAlert, NModal, NText, NScrollbar,
 } from 'naive-ui'
@@ -40,14 +40,11 @@ const columns = [
     key: 'actions',
     width: 80,
     render: (row: FileInfo) => {
-      return {
-        component: NButton,
-        props: {
-          size: 'small',
-          onClick: () => showPreview(row.path),
-        },
-        children: '预览',
-      }
+      return h(
+        NButton,
+        { size: 'small', onClick: () => showPreview(row.path) },
+        { default: () => '预览' },
+      )
     },
   },
 ]

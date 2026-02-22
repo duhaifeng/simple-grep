@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { h, ref, onMounted, watch } from 'vue'
 import {
   NButton, NInput, NSelect, NSpace, NCard, NDataTable, NAlert, NStatistic,
   NModal, NScrollbar, NSpin,
@@ -25,7 +25,6 @@ onMounted(async () => {
 })
 
 const fileOptions = ref<any[]>([])
-import { watch } from 'vue'
 watch(files, (f) => {
   fileOptions.value = f.map((fi) => ({ label: fi.path, value: fi.path }))
 }, { immediate: true })
@@ -66,11 +65,12 @@ const resultColumns = [
     title: '操作',
     key: 'actions',
     width: 80,
-    render: (r: EvalResultSummary) => ({
-      component: NButton,
-      props: { size: 'small', onClick: () => showDetail(r.eval_id) },
-      children: '详情',
-    }),
+    render: (r: EvalResultSummary) =>
+      h(
+        NButton,
+        { size: 'small', onClick: () => showDetail(r.eval_id) },
+        { default: () => '详情' },
+      ),
   },
 ]
 </script>
