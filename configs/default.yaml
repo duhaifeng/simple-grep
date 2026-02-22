@@ -1,0 +1,27 @@
+normalize:
+  lowercase: true
+  fullwidth_to_halfwidth: true
+  punctuation_map: true
+
+query:
+  anchors_enabled: true
+  keywords_strategy: "en_tokens+zh_ngrams"
+  zh_ngram_min: 2
+  zh_ngram_max: 6
+
+retrieve:
+  backend: "scan"
+  per_subquery_topn: 500
+
+window:
+  message_k: 5
+  merge_overlaps: true
+
+dedupe:
+  enabled: true
+  jaccard_threshold: 0.85
+
+budget:
+  max_candidates: 40
+  per_conversation_max: 5
+  prefer_anchor_hits: true

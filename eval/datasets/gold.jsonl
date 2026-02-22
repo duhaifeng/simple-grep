@@ -1,0 +1,3 @@
+{"query": "订单号12345的物流状态", "gold_evidence": [{"conversation_id": "c1", "message_id": 3}]}
+{"query": "错误码E40012是什么原因", "gold_evidence": [{"conversation_id": "c2", "message_id": 2}]}
+{"query": "API调用500错误怎么解决", "gold_evidence": [{"conversation_id": "c3", "message_id": 4}, {"conversation_id": "c3", "message_id": 6}]}
